@@ -85,6 +85,12 @@ function buildNotesBundleJsonLd(bundle: NotesBundle): Record<string, unknown> {
   };
 }
 
+// index.html sets <base href="/">, so plain "#id" links would jump to the home page.
+function scrollToSection(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  event.preventDefault();
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 export default function Notes() {
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
   const navigate = useNavigate();
@@ -204,7 +210,8 @@ export default function Notes() {
                     : `Kup pakiet za ${bundle.promoPrice ?? bundle.price} zł`}
                 </Button>
                 <a
-                  href="#podglad"
+                  href="/notatki#podglad"
+                  onClick={(event) => scrollToSection(event, "podglad")}
                   className="text-center text-white/80 underline-offset-4 hover:text-white hover:underline"
                 >
                   Zobacz przykładowe strony ↓
@@ -219,9 +226,10 @@ export default function Notes() {
             </div>
 
             <a
-              href="#podglad"
+              href="/notatki#kup"
+              onClick={(event) => scrollToSection(event, "kup")}
               className="group relative mx-auto block h-[300px] w-full max-w-[440px] sm:h-[380px] lg:h-[440px]"
-              aria-label="Zobacz przykładowe strony notatek"
+              aria-label="Przejdź do zakupu pakietu notatek"
             >
               <div
                 className="absolute left-1/2 top-1/2 h-3/4 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D97745]/30 blur-3xl"
@@ -335,7 +343,7 @@ export default function Notes() {
           </div>
 
           <div className="min-w-0 md:col-span-1">
-            <div className="bg-white rounded-2xl shadow-lg border border-[#D97745]/10 p-6 md:sticky md:top-24">
+            <div id="kup" className="scroll-mt-24 bg-white rounded-2xl shadow-lg border border-[#D97745]/10 p-6 md:sticky md:top-24">
               <h3 className="text-lg font-bold text-[#1A3B47] mb-1 leading-snug">{bundle.title}</h3>
               <p className="text-sm text-[#1A3B47]/60 mb-4">
                 {bundle.notesCount} notatek PDF, cały zakres matury rozszerzonej
