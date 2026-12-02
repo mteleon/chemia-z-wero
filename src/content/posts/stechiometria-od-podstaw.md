@@ -216,7 +216,7 @@ Stechiometria na maturze rozszerzonej to w gruncie rzeczy kilka wzorów ($n = \f
 
 <div class="cta-box">
 <p class="cta-title">Chcesz solidnie przećwiczyć stechiometrię?</p>
-<p>Zapisz się na kurs — zajęcia indywidualne i grupowe z zadaniami maturalnymi krok po kroku. Albo pobierz notatki do nauki własnej: 27 tematów (w tym stechiometria 1–3) w PDF.</p>
+<p>Zapisz się na kurs — zajęcia indywidualne i grupowe z zadaniami maturalnymi krok po kroku. Albo pobierz notatki do nauki własnej: 28 tematów (w tym stechiometria 1–3) w PDF.</p>
 <div class="cta-links">
 <a href="/kursy" class="cta-link">Kursy z chemii →</a>
 <a href="/notatki" class="cta-link secondary">Notatki PDF →</a>
