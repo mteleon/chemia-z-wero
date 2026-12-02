@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle, Infinity as InfinityIcon, Mail, Printer, Quote, ShieldCheck } from "lucide-react";
+import { CheckCircle, Infinity as InfinityIcon, Mail, Printer, Quote, ShieldCheck, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
@@ -144,7 +144,29 @@ export default function Notes() {
     );
   }
 
-  const seoDescription = `${bundle.shortDescription} Zobacz podgląd notatek w karuzeli.`;
+  const discountPercent = bundle.promoPrice
+    ? Math.round((1 - bundle.promoPrice / bundle.price) * 100)
+    : 0;
+
+  const heroPages = [
+    {
+      src: "/notes-preview/img/05_wodorotlenki-1.jpg",
+      alt: "Notatka: Wodorotlenki",
+      className: "left-[2%] z-0 -rotate-[10deg] group-hover:-translate-x-2 group-hover:-rotate-[13deg]",
+    },
+    {
+      src: "/notes-preview/img/09_elektrochemia-1.jpg",
+      alt: "Notatka: Elektrochemia",
+      className: "right-[2%] z-0 rotate-[10deg] group-hover:translate-x-2 group-hover:rotate-[13deg]",
+    },
+    {
+      src: "/notes-preview/img/01_budowa_atomu-1.jpg",
+      alt: "Notatka: Budowa atomu",
+      className: "left-1/2 z-10 -translate-x-1/2 group-hover:scale-[1.03]",
+    },
+  ];
+
+  const seoDescription =`${bundle.shortDescription} Zobacz podgląd notatek w karuzeli.`;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#FFFBF0] pb-36 md:pb-24">
@@ -196,14 +218,40 @@ export default function Notes() {
               )}
             </div>
 
-            <div className="relative">
-              <div className="absolute -inset-4 rounded-[2rem] bg-[#D97745]/20 blur-2xl" aria-hidden="true" />
-              <img
-                src="/notes-cover.png"
-                alt={`${bundle.title}: okładki notatek`}
-                className="relative w-full rounded-2xl border border-white/10 shadow-2xl"
+            <a
+              href="#podglad"
+              className="group relative mx-auto block h-[300px] w-full max-w-[440px] sm:h-[380px] lg:h-[440px]"
+              aria-label="Zobacz przykładowe strony notatek"
+            >
+              <div
+                className="absolute left-1/2 top-1/2 h-3/4 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D97745]/30 blur-3xl"
+                aria-hidden="true"
               />
-            </div>
+              {heroPages.map((page) => (
+                <img
+                  key={page.src}
+                  src={page.src}
+                  alt={page.alt}
+                  className={`absolute top-1/2 aspect-[1/1.414] h-[88%] -translate-y-1/2 rounded-lg border border-white/20 bg-white object-cover object-top shadow-2xl transition-transform duration-300 ${page.className}`}
+                />
+              ))}
+
+              {discountPercent > 0 && (
+                <div className="absolute right-0 top-2 z-20 flex h-16 w-16 rotate-12 flex-col items-center justify-center rounded-full bg-[#D97745] text-white shadow-lg sm:h-20 sm:w-20">
+                  <span className="text-lg font-extrabold leading-none sm:text-2xl">−{discountPercent}%</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wide sm:text-xs">promocja</span>
+                </div>
+              )}
+
+              <div className="absolute bottom-2 left-0 z-20 rounded-xl bg-white px-3 py-2 text-[#1A3B47] shadow-lg sm:px-4">
+                <p className="text-lg font-extrabold leading-none sm:text-2xl">{bundle.notesCount} notatek</p>
+                <p className="text-xs text-[#1A3B47]/60">cały zakres matury rozszerzonej</p>
+              </div>
+
+              <div className="absolute bottom-6 right-0 z-20 flex items-center gap-1.5 rounded-full bg-[#1A3B47] px-3 py-1.5 text-xs font-semibold text-white shadow-lg ring-1 ring-white/20 sm:text-sm">
+                <Users className="h-4 w-4 text-[#F2C14E]" /> 1 000+ maturzystów
+              </div>
+            </a>
           </div>
         </div>
       </div>
