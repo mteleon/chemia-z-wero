@@ -78,31 +78,16 @@ export const notesBundle: NotesBundle = {
       id: "preview-01",
       title: "Budowa atomu",
       pdfPath: "/notes-preview/01_budowa_atomu_preview.pdf",
-      pages: [
-        { src: "/notes-preview/img/01_budowa_atomu-1.jpg" },
-        { src: "/notes-preview/img/01_budowa_atomu-2.jpg" },
-        { src: "/notes-preview/img/01_budowa_atomu-3.jpg", locked: true },
-      ],
     },
     {
       id: "preview-05",
       title: "Wodorotlenki",
       pdfPath: "/notes-preview/05_wodorotlenki_preview.pdf",
-      pages: [
-        { src: "/notes-preview/img/05_wodorotlenki-1.jpg" },
-        { src: "/notes-preview/img/05_wodorotlenki-2.jpg" },
-        { src: "/notes-preview/img/05_wodorotlenki-3.jpg", locked: true },
-      ],
     },
     {
       id: "preview-09",
       title: "Elektrochemia",
       pdfPath: "/notes-preview/09_elektrochemia_preview.pdf",
-      pages: [
-        { src: "/notes-preview/img/09_elektrochemia-1.jpg" },
-        { src: "/notes-preview/img/09_elektrochemia-2.jpg" },
-        { src: "/notes-preview/img/09_elektrochemia-3.jpg", locked: true },
-      ],
     },
   ],
 };

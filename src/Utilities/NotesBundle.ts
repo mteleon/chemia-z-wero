@@ -16,8 +16,6 @@ export interface NotesPreviewSlide {
   id: string;
   title: string;
   pdfPath: string;
-  /** Obrazki stron do podglądu; strony z locked: true są rozmyte (zapowiedź reszty notatki). */
-  pages: { src: string; locked?: boolean }[];
 }
 
 export interface NotesBundle {
