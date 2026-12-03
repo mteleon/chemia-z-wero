@@ -33,6 +33,16 @@ const topics = [
 
 const testimonials: Testimonial[] = [
   {
+    name: "Basia",
+    detail: "matura 2026",
+    text: "Notatki są naprawdę świetne! Wszystko jest dokładnie i przejrzyście wytłumaczone, a najważniejsze informacje są zebrane w jednym miejscu. Dzięki nim nauka chemii stała się dużo łatwiejsza i przyjemniejsza. Idealne przygotowanie do matury, zdecydowanie polecam!",
+  },
+  {
+    name: "Amelia",
+    detail: "matura 2025",
+    text: "Bardzo polecam każdemu, kto przygotowuje się do matury z chemii! Notatki są pięknie opracowane, konkretne i zawierają mnóstwo przydatnych informacji. Ogromnym plusem jest to, że wszystko jest uporządkowane i łatwo znaleźć interesujące nas zagadnienie. Nauka z takich materiałów to czysta przyjemność!",
+  },
+  {
     name: "Kasia",
     detail: "matura 2024, 84%",
     text: "Miałam miesiąc do matury i nie wiedziałam jak zabrać się za powtórkę. Zaczęłam przerabiać podręczniki od pierwszej klasy, ale szło mega wolno. W notatkach Wero znalazłam wszystkie najważniejsze informacje i zdążyłam powtórzyć cały materiał.",
