@@ -1,7 +1,7 @@
 /**
  * Meta (Facebook) Pixel.
- * Działa tylko gdy ustawiona jest zmienna środowiskowa VITE_META_PIXEL_ID
- * (np. w Vercel → Settings → Environment Variables). Bez niej nic się nie wysyła.
+ * ID piksela jest publiczne (widać je w kodzie każdej strony z pikselem).
+ * Można je nadpisać zmienną VITE_META_PIXEL_ID.
  */
 
 type Fbq = ((...args: unknown[]) => void) & {
@@ -19,7 +19,8 @@ declare global {
   }
 }
 
-const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
+const PIXEL_ID: string | undefined =
+  (import.meta.env.VITE_META_PIXEL_ID as string | undefined) || "1212604894432633";
 
 let initialized = false;
 
