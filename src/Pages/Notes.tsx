@@ -10,6 +10,7 @@ import NotesPreviewCarousel from "@/components/NotesPreviewCarousel";
 import { createNotesCheckoutSession } from "@/api/stripe";
 import { getNotesBundle } from "@/data/notesBundle";
 import { createPageUrl } from "@/utils";
+import { trackInitiateCheckout, trackPurchase } from "@/lib/metaPixel";
 import { SITE_URL } from "@/utils/constants";
 import type { NotesBundle } from "@/Utilities/NotesBundle";
 
@@ -112,14 +113,21 @@ export default function Notes() {
       navigate("/notatki", { replace: true });
     }
     if (checkoutStatus === "success") {
+      const sessionId = searchParams.get("session_id");
+      getNotesBundle()
+        .then((b) => trackPurchase(b.promoPrice ?? b.price, b.title, sessionId))
+        .catch(() => undefined);
       toast.success("Płatność przyjęta. Sprawdź maila - wysłaliśmy bezpieczny link do pobrania.");
       navigate("/notatki", { replace: true });
     }
-  }, [checkoutStatus, navigate]);
+  }, [checkoutStatus, navigate, searchParams]);
 
   const handleCheckout = async () => {
     try {
       setIsCheckoutLoading(true);
+      if (bundle) {
+        trackInitiateCheckout(bundle.promoPrice ?? bundle.price, bundle.title);
+      }
       const checkoutUrl = await createNotesCheckoutSession();
       window.location.assign(checkoutUrl);
     } catch (error) {

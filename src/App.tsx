@@ -1,5 +1,6 @@
-import { Suspense, lazy } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Suspense, lazy, useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { initMetaPixel, trackPageView } from "@/lib/metaPixel";
 import Layout from "@/Utilities/Layout";
 
 // Lazy load pages for code splitting
@@ -22,9 +23,21 @@ const PageLoader = () => (
   </div>
 );
 
+function MetaPixelPageViews() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    initMetaPixel();
+  }, []);
+  useEffect(() => {
+    trackPageView();
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
     <Suspense fallback={<PageLoader />}>
+      <MetaPixelPageViews />
       <Routes>
         <Route path="/" element={<Layout><Home /></Layout>} />
 <Route path="/kursy" element={<Layout><Courses /></Layout>} />
